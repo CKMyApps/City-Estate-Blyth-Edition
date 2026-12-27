@@ -70,7 +70,7 @@ export default {
   if(request.method==='GET'&&p==='/sw.js')return new Response(serviceWorker,{headers:{'Content-Type':'application/javascript; charset=utf-8','Cache-Control':'no-cache','Service-Worker-Allowed':'/','X-Content-Type-Options':'nosniff'}});
   const icons={'/icon-192.png':icon192,'/icon-512.png':icon512,'/icon-maskable.png':iconMaskable,'/apple-touch-icon.png':appleIcon};
   if(request.method==='GET'&&Object.hasOwn(icons,p))return new Response(icons[p],{headers:{'Content-Type':'image/png','Cache-Control':'public, max-age=86400'}});
-  if(p==='/api/health')return json({ok:true,edition:'blyth',version:'0.1.2'});
+  if(p==='/api/health')return json({ok:true,edition:'blyth',version:'0.1.9'});
   if(!p.startsWith('/api/room'))return json({error:'NOT_FOUND'},404);
   const origin=request.headers.get('Origin');if(origin&&origin!==u.origin)return json({error:'INVALID_ORIGIN'},403);
   let params={};
