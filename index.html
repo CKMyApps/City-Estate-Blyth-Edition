@@ -205,6 +205,10 @@ const estateBills=[
 ];
 function estateNote([n,paper,ink,left,right]){
  const id='cebill'+n;
+ const legend=Array.from('CITY ESTATE',(letter,k)=>{
+  const angle=[-55,-44,-34,-21,0,-4,7.5,19,31.5,44,55.5][k];
+  return letter===' '?'':'<text x="180" y="35" transform="rotate('+angle+' 180 84)">'+letter+'</text>'
+ }).join('');
  const marks=['M0 14L14 0M0 28L28 0M14 28L28 14','M0 7H28M0 14H28M0 21H28','M7 0V28M14 0V28M21 0V28','M0 14L14 28M0 0L28 28M14 0L28 14'];
  const mark=(x,y,k)=>'<g transform="translate('+x+' '+y+')" stroke-width="2.1"><rect width="28" height="28" fill="'+paper+'"/><path fill="none" d="'+marks[k]+'"/></g>';
  const corner=(x,y)=>'<g transform="translate('+x+' '+y+')"><path d="M-34 -11Q-26 -11 -26 -18H26Q26 -11 34 -11V11Q26 11 26 18H-26Q-26 11 -34 11Z" fill="'+paper+'" stroke-width="1.6"/><text y="10" font-size="30" stroke="none">'+n+'</text></g>';
@@ -222,7 +226,7 @@ function estateNote([n,paper,ink,left,right]){
  <circle cx="180" cy="84" r="69" fill="none" stroke-dasharray="1 2" stroke-width="4"/>
  <circle cx="180" cy="84" r="65" fill="none"/>
  ${corner(67,47)}${corner(293,121)}${mark(53,107,left)}${mark(279,33,right)}
- <g stroke="none"><text x="180" y="53" font-size="13" letter-spacing="1.1">CITY ESTATE</text>
+ <g stroke="none"><g font-size="12" aria-label="CITY ESTATE">${legend}</g>
  <text x="180" y="112" font-size="${n>=100?54:68}" letter-spacing="-2">${n}</text></g>
  <path d="M149 124H172M188 124H211M175 124L180 120L185 124L180 128Z" stroke-width="1.6"/>
  </svg>`
