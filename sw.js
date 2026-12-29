@@ -1,7 +1,7 @@
 'use strict';
 const root=new URL(self.registration.scope).pathname;
 const prefix='blyth-pwa-'+encodeURIComponent(root)+'-';
-const CACHE=prefix+'0.1.13';
+const CACHE=prefix+'0.1.14';
 const SHELL=['/','/manifest.webmanifest','/menu-bg.webp','/menu.mp3','/donate.webp','/ckmyapps.png','/icon-192.png','/icon-512.png','/icon-maskable.png','/apple-touch-icon.png'].map(p=>root+p.slice(1));
 const ASSETS=new Set(SHELL.slice(1));
 self.addEventListener('install',event=>{
